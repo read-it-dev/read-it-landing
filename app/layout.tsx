@@ -5,7 +5,7 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://readit.app"),
+  metadataBase: new URL("https://readit-english.com"),
   title: {
     default: "Readit - 내게 꼭 맞는 AI 영어 원서 학습",
     template: "%s | Readit",

@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const SITE_URL = "https://readit.app";
+const SITE_URL = "https://readit-english.com";
 
 export default function robots(): MetadataRoute.Robots {
   return {
