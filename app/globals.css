@@ -1,0 +1,47 @@
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css");
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+:root {
+  --background: #fdfdfd; /* 아주 살짝 따뜻한 쿨화이트 */
+  --foreground: #081621; /* 딥 네이비 바탕의 블랙 */
+  --primary: #0D2636; /* 지정된 메인 프라이머리 컬러 */
+  --secondary: #f0f4f8; /* 네이비와 어울리는 쿨그레이 */
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --font-sans: "Inter", "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+  
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 2rem;
+  --radius-4xl: 3rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #050e14; /* 네이비톤의 다크 배경 */
+    --foreground: #eef2f6; /* 밝은 쿨그레이 */
+    --primary: #4589b8; /* 어두운 배경에서 보일 밝은 네이비 블루 */
+    --secondary: #0a1b26; /* 프라이머리보다 살짝 어두운 패널 배경 */
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 프리미엄 그라데이션 유틸리티 */
+.text-gradient {
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
