@@ -1,25 +1,58 @@
+import type { Metadata } from "next";
 import Hero from "@/components/Hero";
-import Features from "@/components/Features";
+import Exams from "@/components/Exams";
 import HowItWorks from "@/components/HowItWorks";
+import FAQ from "@/components/FAQ";
 import DownloadCTA from "@/components/DownloadCTA";
+import { APP_STORE_URL, PLAY_STORE_URL } from "@/components/StoreBadges";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
+
+const SITE_URL = "https://readit-english.com";
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "MobileApplication",
-  name: "Readit",
-  alternateName: "리드잇",
-  description:
-    "내 수준과 단어장에 맞춘 영어 원서를 AI가 생성해주는 학습 앱. 망각곡선 기반 자동 복습 시스템 제공.",
-  applicationCategory: "EducationalApplication",
-  operatingSystem: "iOS",
-  inLanguage: "ko",
-  installUrl:
-    "https://apps.apple.com/kr/app/%EB%A6%AC%EB%93%9C%EC%9E%87-ai-%EB%A7%9E%EC%B6%A4%ED%98%95-%EC%98%81%EC%96%B4-%ED%95%99%EC%8A%B5/id6754702442",
-  offers: {
-    "@type": "Offer",
-    price: "0",
-    priceCurrency: "KRW",
-  },
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: "Readit",
+      alternateName: "리드잇",
+      url: SITE_URL,
+      logo: `${SITE_URL}/img/app-icon.png`,
+      email: "readit.dev@gmail.com",
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: "리드잇 Readit",
+      inLanguage: "ko",
+      publisher: { "@id": `${SITE_URL}/#organization` },
+    },
+    {
+      "@type": "MobileApplication",
+      "@id": `${SITE_URL}/#app`,
+      name: "Readit",
+      alternateName: "리드잇",
+      description:
+        "수능·토익·오픽 단어장과 내 영어 수준에 맞춰 AI가 영어 원서를 생성해주는 학습 앱. 망각곡선 기반 자동 복습 시스템 제공.",
+      url: SITE_URL,
+      image: `${SITE_URL}/img/hero.png`,
+      applicationCategory: "EducationalApplication",
+      operatingSystem: "iOS, Android",
+      inLanguage: "ko",
+      installUrl: [APP_STORE_URL, PLAY_STORE_URL],
+      publisher: { "@id": `${SITE_URL}/#organization` },
+      offers: {
+        "@type": "Offer",
+        price: "0",
+        priceCurrency: "KRW",
+      },
+    },
+  ],
 };
 
 export default function Home() {
@@ -30,8 +63,9 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <Hero />
-      <Features />
+      <Exams />
       <HowItWorks />
+      <FAQ />
       <DownloadCTA />
     </>
   );

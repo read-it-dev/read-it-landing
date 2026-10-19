@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { FAQList } from "@/components/FAQ";
 
 export const metadata: Metadata = {
   title: "고객 지원",
@@ -14,6 +16,12 @@ export default function SupportPage() {
       <p className="text-foreground/70 mb-12">
         Readit 서비스 이용 중 불편한 점이나 궁금한 사항이 있으신가요?<br />
         언제든지 문의 남겨주시면 빠르게 답변해 드리겠습니다.
+      </p>
+
+      <h2 className="text-xl font-bold mb-6">자주 묻는 질문</h2>
+      <FAQList />
+      <p className="mt-6 mb-16 text-sm text-foreground/60">
+        계정 삭제를 원하시면 <Link href="/account-deletion" className="text-primary hover:underline">회원탈퇴 / 계정삭제 안내</Link>를 확인해주세요.
       </p>
 
       <h2 className="text-xl font-bold mb-6">1:1 문의하기</h2>
