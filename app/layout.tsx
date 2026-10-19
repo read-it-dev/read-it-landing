@@ -1,34 +1,24 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "./globals.css";
+import { Literata } from "next/font/google";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+// 원서 예시 지면용 세리프. 첫 화면에 없으므로 preload 하지 않음
+const literata = Literata({ subsets: ["latin"], variable: "--font-literata", display: "swap", preload: false });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://readit-english.com"),
   title: {
-    default: "Readit - 내게 꼭 맞는 AI 영어 원서 학습",
-    template: "%s | Readit",
+    default: "리드잇(Readit) - 수능·토익·오픽 단어로 만드는 AI 영어 원서",
+    template: "%s | 리드잇 Readit",
   },
-  description: "내 수준과 단어장에 맞춘 영어 원서를 AI가 생성해줍니다. 매일 꾸준히 읽고, 최적의 타이밍에 복습하세요.",
-  keywords: ["영어학습", "원서읽기", "AI영어", "단어장", "망각곡선", "리드잇", "Readit"],
-  alternates: {
-    canonical: "/",
-  },
+  description: "수능·토익·오픽 단어장과 내 영어 수준에 맞춰 AI가 영어 원서를 만들어주는 무료 앱. 망각곡선 기반 자동 복습으로 시험 단어를 오래 기억하세요.",
+  keywords: ["수능 영어 단어", "토익 단어", "오픽", "영어 원서", "AI 영어", "영어 단어장", "망각곡선", "리드잇", "Readit"],
   openGraph: {
-    title: "Readit (리드잇) - 내게 꼭 맞는 AI 영어 원서 학습",
-    description: "내 영어 난이도에 맞춘 원서로 학습하세요. 내 단어장 기반 생성 및 자동 복습 시스템 제공.",
+    title: "리드잇(Readit) - 수능·토익·오픽 단어로 만드는 AI 영어 원서",
+    description: "시험 단어장과 내 영어 수준에 맞춘 AI 영어 원서. 망각곡선 기반 자동 복습 제공. 무료.",
     url: "/",
-    siteName: "Readit",
-    // TODO: 1200×630 전용 OG 이미지로 교체. 현재는 hero.png 임시 사용.
-    images: [
-      {
-        url: "/img/hero.png",
-        width: 616,
-        height: 672,
-        alt: "Readit App Preview",
-      },
-    ],
+    siteName: "리드잇 Readit",
     locale: "ko_KR",
     type: "website",
   },
@@ -50,8 +40,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ko" className="scroll-smooth">
-      <body className={`${inter.variable} antialiased min-h-screen flex flex-col`}>
+    <html lang="ko" className={`scroll-smooth ${literata.variable}`}>
+      <body className="antialiased min-h-screen flex flex-col">
         <Header />
         <main className="flex-1">
           {children}
